@@ -2,7 +2,7 @@ workflows:
   tvstrem-android-tv:
     name: TVSTREM Android TV APK
     max_build_duration: 60
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     environment:
       vars:
         ANDROID_PROJECT_DIR: android-tv
