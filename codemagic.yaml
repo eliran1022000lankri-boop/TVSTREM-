@@ -15,8 +15,11 @@ workflows:
           cd "$CM_BUILD_DIR"
           curl -L --fail --retry 3 https://services.gradle.org/distributions/gradle-8.9-bin.zip -o gradle-8.9-bin.zip
           unzip -q -o gradle-8.9-bin.zip
-      - name: Build Android TV debug APK
+      - name: Verify Java 17 and build Android TV APK
         script: |
+          export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+          export PATH="$JAVA_HOME/bin:$PATH"
+          java -version
           cd "$CM_BUILD_DIR/$ANDROID_PROJECT_DIR"
           "$CM_BUILD_DIR/gradle-8.9/bin/gradle" --no-daemon --stacktrace :app:assembleDebug
     artifacts:
