@@ -1,0 +1,23 @@
+workflows:
+  tvstrem-android-tv:
+    name: TVSTREM Android TV APK
+    max_build_duration: 60
+    instance_type: linux_x2
+    environment:
+      vars:
+        ANDROID_PROJECT_DIR: android-tv
+    scripts:
+      - name: Prepare Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/$ANDROID_PROJECT_DIR/local.properties"
+      - name: Install Gradle 8.9
+        script: |
+          cd "$CM_BUILD_DIR"
+          curl -L --fail --retry 3 https://services.gradle.org/distributions/gradle-8.9-bin.zip -o gradle-8.9-bin.zip
+          unzip -q -o gradle-8.9-bin.zip
+      - name: Build Android TV debug APK
+        script: |
+          cd "$CM_BUILD_DIR/$ANDROID_PROJECT_DIR"
+          "$CM_BUILD_DIR/gradle-8.9/bin/gradle" --no-daemon --stacktrace :app:assembleDebug
+    artifacts:
+      - android-tv/app/build/outputs/apk/debug/app-debug.apk
